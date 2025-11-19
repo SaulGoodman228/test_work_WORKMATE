@@ -1,5 +1,42 @@
-.venv
-.idea
-__pycache__
+# IDE
+.idea/
+.vscode/
 
-/.DS_Dtore
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environments
+.env
+.venv
+
+# pytest
+.pytest_cache/
+.cache
+
+# mypy
+.mypy_cache/
