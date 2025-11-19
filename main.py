@@ -1,5 +1,5 @@
 import argparse
-from functions import parse_csv, report
+from functions import parse_csv, report_writer, data_processing, table_print
 
 def parse_arguments():
     parser = argparse.ArgumentParser()
@@ -7,21 +7,27 @@ def parse_arguments():
                         type=str,
                         required=True,
                         nargs='+',
-                        help="Путь до CSV файла")
-
+                        help="Путь до CSV файлов")
     parser.add_argument("-r","--report",
                         type=str,
                         required=True,
-                        help="Путь для формирования отчета")
+                        help="Имя файла для формирования отчета")
 
     args = parser.parse_args()
-    return parser.parse_args()
+    return args
+
 
 def main():
     args = parse_arguments()
-    files = parse_csv(args.files)
-    rep = report(args.report)
-    print(f'{files}, {rep}')
+    data = parse_csv(args.files)
+    data_p = data_processing(data)
+    report_writer(data_p, args.report)
+    table_print(f'{args.report}.csv')
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
+
+'''
+python3 main.py -f employees1.csv employees2.csv -r report
+python3 main.py --files employees1.csv employees2.csv --report report
+'''
