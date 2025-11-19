@@ -1,5 +1,7 @@
 import argparse
 from functions import parse_csv, report_writer, data_processing, table_print
+import pathlib
+
 
 def parse_arguments():
     parser = argparse.ArgumentParser()
@@ -21,7 +23,10 @@ def main():
     args = parse_arguments()
     data = parse_csv(args.files)
     data_p = data_processing(data)
-    report_writer(data_p, args.report)
+    path = pathlib.Path(__file__).resolve().parent.absolute() + f'{args.report}.csv'
+    report_writer(data_p, path)
+
+
     table_print(f'{args.report}.csv')
 
 if __name__ == '__main__':

@@ -10,8 +10,6 @@
 флаги и использует функции из файла functions.py
 
 
->Команды для запуска 
-
-> python3 main.py -f employees1.csv employees2.csv -r report
-
+Команды для запуска:
+> python3 main.py -f employees1.csv employees2.csv -r report  
 > python3 main.py --files employees1.csv employees2.csv --report report

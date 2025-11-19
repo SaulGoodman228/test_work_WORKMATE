@@ -1,5 +1,6 @@
 import csv
 from collections import defaultdict
+from pathlib import Path
 
 def parse_csv(csv_files:tuple) -> defaultdict:
     #Передавться в любом случае будет кортеж
@@ -29,8 +30,8 @@ def data_processing(data:dict) -> tuple:
 
 #Так и не понял надо ли создавать отдельный файл или просто вывести в консоль данные в формате
 #Пусть данные будут братся из созданного файла
-def report_writer(data: list,report_name: str)->None:
-    with open(f'{report_name}.csv', 'w', newline='') as f:
+def report_writer(data: tuple,report_path: str)->None:
+    with open(report_path, 'w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=('position','performance'))
 
         writer.writeheader()

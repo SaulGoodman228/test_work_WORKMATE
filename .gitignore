@@ -37,6 +37,7 @@ wheels/
 # pytest
 .pytest_cache/
 .cache
+.coverage
 
 # mypy
 .mypy_cache/
