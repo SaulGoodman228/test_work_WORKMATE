@@ -13,3 +13,8 @@
 Команды для запуска:
 > python3 main.py -f employees1.csv employees2.csv -r report  
 > python3 main.py --files employees1.csv employees2.csv --report report
+
+
+Покрытие тестами - 94%   
+> pytest . --cov   
+Для запуска проверки

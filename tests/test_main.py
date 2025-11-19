@@ -1,5 +1,4 @@
 import pytest
-import argparse
 from main import parse_arguments
 
 # -----------------------
